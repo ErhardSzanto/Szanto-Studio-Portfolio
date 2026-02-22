@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio
 
-## Getting Started
+Personal portfolio built with **Next.js** (App Router), **TypeScript**, and **Tailwind CSS**.
 
-First, run the development server:
+## Quick start
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+├─ app/                  # Routes (App Router)
+│   ├─ about/
+│   ├─ music/
+│   ├─ projects/
+│   │   └─ [slug]/
+│   ├─ studies/
+│   │   └─ [slug]/
+│   ├─ layout.tsx        # Root layout (Header + Footer)
+│   └─ page.tsx          # Home
+├─ components/           # Reusable UI components
+├─ data/                 # All site content (edit these!)
+│   ├─ site.ts           # Name, tagline, bio, social links
+│   ├─ projects.ts       # Project entries
+│   ├─ modules.ts        # Study module entries
+│   └─ music.ts          # Music categories & tracks
+├─ types/                # TypeScript interfaces
+public/
+└─ images/               # Screenshots & visuals
+```
 
-## Learn More
+## How to update content
 
-To learn more about Next.js, take a look at the following resources:
+All content lives in `src/data/`. You should never need to touch component or page files just to update text.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Personal info (`src/data/site.ts`)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Edit `name`, `tagline`, `shortBio`, and `socialLinks` (GitHub, LinkedIn, email).
 
-## Deploy on Vercel
+### Projects (`src/data/projects.ts`)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Each project is an object with:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `slug` – URL-safe identifier (used in `/projects/[slug]`)
+- `title`, `summary`, `description`
+- `tags` – array of technology names
+- `image` – optional path to a screenshot in `/public/images`
+- `liveUrl` – optional external link
+- `repoUrl` – optional GitHub/source link
+- `highlights` – array of notable features
+
+To add a project, add a new object to the `projects` array. To add a screenshot, drop the image in `public/images/` and reference it as `/images/filename.png`.
+
+### Study modules (`src/data/modules.ts`)
+
+Each module has:
+
+- `slug` – URL-safe identifier (used in `/studies/[slug]`)
+- `title`, `summary`
+- `status` – `"completed"`, `"in-progress"`, or `"upcoming"`
+- `keyTopics` – array of topic strings
+- `tools` – array of tools/technologies used
+- `notes` – free-text notes or reflections
+
+### Music (`src/data/music.ts`)
+
+Organised by categories (Focus, Deep Work, Chill). Each item has `title`, `artist`, and an external `url` (Spotify, YouTube, etc.).
+
+## Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run start` | Serve production build |
+| `npm run lint` | Run ESLint |
+
+## Deployment
+
+Deploy to [Vercel](https://vercel.com), [Netlify](https://netlify.com), or any platform that supports Next.js. No backend or database required.
